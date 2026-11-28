@@ -1,0 +1,2006 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CurHeart — From Your Heavy Heart to Being Truly Heard</title>
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF6F0',
+            creamSoft: '#F3ECE1',
+            creamSand: '#E6DAC8',
+            creamDeep: '#D5C3AA',
+            crimsonDark: '#4C0519',
+            crimsonDeep: '#881337',
+            crimson: '#9F1239',
+            crimsonRich: '#BE123C',
+            roseAccent: '#E11D48',
+            ink: '#2A1016',
+            muted: '#6E4752'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(136, 19, 55, 0.12)',
+            card: '0 4px 20px -4px rgba(76, 5, 25, 0.08)',
+            elevated: '0 20px 45px -12px rgba(76, 5, 25, 0.2)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom editorial styling, warm cream & rich red palette, and smooth transitions */
+    body {
+      background-color: #FAF6F0;
+      color: #2A1016;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-editorial {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Subtle warm editorial background texture */
+    .editorial-bg {
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(190, 18, 60, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 88% 12%, rgba(159, 18, 57, 0.07) 0%, transparent 50%);
+    }
+
+    /* Smooth accordion transition */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .accordion-item.open .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .accordion-icon {
+      transition: transform 0.28s ease;
+    }
+    .accordion-item.open .accordion-icon {
+      transform: rotate(45deg);
+    }
+
+    /* Modal fade & scale animation */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .modal-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-backdrop:not(.active) {
+      visibility: hidden;
+    }
+    .modal-panel {
+      transform: translateY(16px) scale(0.98);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.active .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Card hover elevation */
+    .interactive-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .interactive-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 32px -12px rgba(136, 19, 55, 0.14);
+    }
+
+    /* Custom scrollbar for long modals */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #F3ECE1;
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #D5C3AA;
+      border-radius: 999px;
+    }
+  </style>
+
+  <style id="curheart-reference-refresh">
+    :root {
+      --ui-ink:#2A1016; --ui-muted:#765C60; --ui-red:#9F1239;
+      --ui-red-dark:#4C0519; --ui-red-rich:#BE123C; --ui-line:#E9DCD3;
+      --ui-paper:#FAF6F0; --ui-paper-soft:#F3ECE1;
+    }
+    html { scroll-behavior:smooth; }
+    body.editorial-bg {
+      background:linear-gradient(120deg,#FAF6F0 0%,#FFFDF9 58%,#F8F0E9 100%) !important;
+      color:var(--ui-ink) !important;
+    }
+    h1,h2,h3,.font-editorial { font-family:'Plus Jakarta Sans',system-ui,sans-serif !important; }
+    .text-crimson,.text-crimsonRich { color:#9F1239 !important; }
+    .text-crimsonDark { color:#4C0519 !important; }
+    .text-ink { color:#2A1016 !important; }
+    .text-muted { color:#765C60 !important; }
+    .bg-crimson { background-color:#9F1239 !important; }
+    .bg-crimsonRich { background-color:#BE123C !important; }
+    .bg-crimsonDark { background-color:#4C0519 !important; }
+    .bg-cream { background-color:#FAF6F0 !important; }
+    .bg-creamSoft { background-color:#F3ECE1 !important; }
+    .bg-creamSoft\/75,.bg-creamSoft\/80,.bg-creamSoft\/90 { background-color:#F5EEE7 !important; }
+    .border-creamSand { border-color:var(--ui-line) !important; }
+    .border-creamDeep { border-color:#DCCABE !important; }
+    .shadow-soft,.shadow-card { box-shadow:0 12px 36px rgba(76,5,25,.08) !important; }
+
+    #top-nav { background:rgba(250,246,240,.94) !important; border-color:rgba(233,220,211,.92) !important; }
+    #top-nav .bg-crimson { background:linear-gradient(145deg,#9F1239,#BE123C) !important; }
+    #top-nav .text-crimson { color:#9F1239 !important; }
+    #top-nav a:hover,#top-nav button:hover { color:#BE123C !important; }
+    #top-nav button[data-open-role-picker] { border-color:#E9DCD3 !important; color:#4C0519 !important; background:#FFFCF8 !important; }
+    #top-nav a[href="#booking"].hidden { background:linear-gradient(100deg,#9F1239,#BE123C) !important; color:#fffaf5 !important; }
+
+    #beranda { padding-top:42px !important; padding-bottom:70px !important; }
+    .public-hero-layout {
+      display:block !important; max-width:1080px !important; min-height:0 !important;
+      padding:54px 64px !important; background:rgba(255,253,249,.94) !important;
+      border:1px solid #fff !important; border-radius:32px;
+      box-shadow:0 24px 65px rgba(76,5,25,.07);
+    }
+    .public-hero-copy { max-width:100% !important; }
+    .public-hero-copy h1 {
+      width:100%; max-width:100%;
+      font-size:clamp(2.35rem,4.25vw,4rem) !important;
+      line-height:1.22 !important;
+      letter-spacing:-.042em !important;
+      color:#4C0519 !important;
+      overflow:visible !important;
+      padding: .06em 0 .18em !important;
+      text-wrap:balance;
+    }
+    .public-hero-copy h1 .hero-title-break { display:block; }
+    .public-hero-copy h1 span {
+      background:linear-gradient(90deg,#9F1239,#BE123C,#D65A68);
+      -webkit-background-clip:text; background-clip:text; color:transparent !important;
+    }
+    .public-hero-copy p { color:#765C60 !important; line-height:1.8 !important; }
+    .public-hero-copy > div:first-child { background:#F7E9E7 !important; border-color:#EED6D3 !important; color:#9F1239 !important; }
+    .public-hero-copy > div:first-child span { background:#BE123C !important; }
+    .public-hero-art { display:none !important; }
+    #layanan,#faq { background:rgba(243,236,225,.52) !important; border-color:#E9DCD3 !important; }
+    #public-footer { background:#4C0519 !important; }
+
+    .role-picker-panel { position:relative; }
+    .role-picker-heading { background:linear-gradient(120deg,#FAF0E9,#F8E8E5) !important; }
+    .login-kicker { display:inline-flex;padding:7px 13px;border-radius:999px;background:#F7E8E6;color:#9F1239;font-size:11px;letter-spacing:.08em;font-weight:800; }
+    .role-choice-card {
+      min-height:210px; border-color:#E9DCD3 !important;
+      background:linear-gradient(135deg,#FFF8F3,#FFFEFC) !important;
+      transition:transform .2s ease,box-shadow .2s ease;
+    }
+    .role-choice-card:hover { transform:translateY(-4px);box-shadow:0 18px 38px rgba(76,5,25,.11); }
+    .role-choice-icon { width:46px;height:46px;border-radius:15px;display:flex;align-items:center;justify-content:center;background:#F7E5E5 !important;color:#9F1239 !important;font-size:28px; }
+    .role-choice-icon.counselor-icon { background:#F1E4DD !important;color:#881337 !important; }
+    #role-picker-title { color:#4C0519 !important; }
+    #role-picker-modal .text-slate-800 { color:#4C0519 !important; }
+    #role-picker-modal .text-slate-500 { color:#765C60 !important; }
+    #role-picker-modal .text-indigo-600,#role-picker-modal .text-fuchsia-600 { color:#9F1239 !important; }
+    #role-picker-modal .border-indigo-100,#role-picker-modal .border-fuchsia-100 { border-color:#E9DCD3 !important; }
+
+    #client-login-modal,#counselor-login-modal { background:rgba(76,5,25,.48) !important; }
+    #client-login-modal .modal-panel,#counselor-login-modal .modal-panel { border:1px solid rgba(255,255,255,.95) !important; box-shadow:0 28px 90px rgba(76,5,25,.22) !important; }
+    #client-login-modal .modal-panel > div:first-child,#counselor-login-modal .modal-panel > div:first-child { background:linear-gradient(120deg,#FAF0E9,#F8E8E5) !important; }
+    #client-login-modal input,#counselor-login-modal input { border-color:#E9DCD3 !important; background:#FFFEFC !important; color:#2A1016 !important; }
+
+    #member-dashboard { min-height:100vh; background:linear-gradient(125deg,#FAF6F0,#F7EEE8 56%,#FFFCF8) !important; }
+    .dashboard-topbar { background:rgba(250,246,240,.96) !important; border-color:#E9DCD3 !important; }
+    .dashboard-top-inner { max-width:1440px !important; min-height:78px; }
+    .dashboard-topbar .bg-crimson { background:linear-gradient(145deg,#9F1239,#BE123C) !important; }
+    .dashboard-topbar [data-logout] { border-color:#E9DCD3 !important; background:#FFFCF8 !important; color:#881337 !important; }
+    .dashboard-workspace { max-width:1440px; margin:0 auto; padding:26px 24px 52px; display:grid; grid-template-columns:260px minmax(0,1fr); gap:24px; align-items:start; }
+    .dashboard-sidebar { background:rgba(255,253,249,.94);border:1px solid #fff;border-radius:28px;padding:22px 18px;box-shadow:0 12px 34px rgba(76,5,25,.07);position:sticky;top:22px;min-height:330px; }
+    .dashboard-sidebar-brand { display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:#881337;margin:0 0 28px 4px; }
+    .sidebar-heart { display:grid;place-items:center;width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#F0C9C5,#BE123C);color:#fff;font-size:26px; }
+    .sidebar-caption { font-size:10px;letter-spacing:.1em;font-weight:800;color:#9F1239;padding:0 9px;margin:0 0 10px; }
+    .dashboard-side-link { display:flex;align-items:center;gap:12px;width:100%;padding:14px 13px;border-radius:14px;margin:3px 0;color:#765C60;font-size:14px;font-weight:600;text-align:left;transition:background .2s,color .2s; }
+    .dashboard-side-link:hover,.dashboard-side-link.active { background:#F7E8E6;color:#9F1239; }
+    .dashboard-side-link span { flex:1; }
+    .sidebar-support-card { margin-top:30px;padding:16px;border-radius:18px;background:linear-gradient(135deg,#F7EAE4,#FBF2EA);color:#765C60; }
+    .sidebar-support-card span { font-size:20px; }.sidebar-support-card strong { display:block;font-size:12px;margin-top:7px;color:#881337; }.sidebar-support-card p { font-size:11px;line-height:1.5;margin-top:5px; }
+    .dashboard-main { max-width:none !important;width:100%;min-width:0;padding:8px 0 0 !important; }
+    .dashboard-main > div:first-child { margin-bottom:25px !important; }
+    .dashboard-main > div:first-child h1 { color:#4C0519 !important;letter-spacing:-.04em; }
+    .dashboard-main article { border:1px solid #E9DCD3 !important;box-shadow:0 10px 28px rgba(76,5,25,.06) !important; }
+    .dashboard-main article .font-editorial { color:#9F1239 !important; }
+    .dashboard-main .bg-creamSoft\/50 { background:#F8F1EA !important; }
+    .dashboard-main .text-crimsonRich { color:#BE123C !important; }
+    .dashboard-main button.bg-crimson { background:linear-gradient(100deg,#9F1239,#BE123C) !important; }
+    .dashboard-main .bg-crimsonDark { background:linear-gradient(135deg,#4C0519,#881337) !important; }
+    .dashboard-header-links a { color:#765C60; }.dashboard-header-links a:hover { color:#9F1239; }
+    #dashboard-help-note { color:#765C60 !important; }
+
+    @media (max-width:900px) {
+      .public-hero-layout { padding:38px !important; }
+      .dashboard-workspace { grid-template-columns:1fr; padding:18px 16px 40px; }
+      .dashboard-sidebar { position:static;min-height:0;padding:14px; }
+      .dashboard-sidebar-brand { margin-bottom:12px; }
+      .dashboard-sidebar [data-sidebar-role] { display:flex;flex-wrap:wrap;gap:5px; }
+      .sidebar-caption { width:100%; }
+      .dashboard-side-link { width:auto;flex:1 1 135px;padding:11px; }
+      .sidebar-support-card { display:none; }
+    }
+    @media (max-width:640px) {
+      #beranda { padding:18px 0 42px !important; }
+      .public-hero-layout { padding:28px 19px !important;border-radius:25px; }
+      .public-hero-copy h1 {
+        font-size:clamp(2rem,8vw,2.45rem) !important;
+        line-height:1.2 !important;
+        letter-spacing:-.04em !important;
+        padding:.05em 0 .16em !important;
+      }
+      .public-hero-copy h1 .hero-title-break { display:none; }
+      .dashboard-top-inner { padding:13px 15px !important; }
+      .dashboard-workspace { padding:14px 12px 34px;gap:13px; }
+      .dashboard-main { padding-top:4px !important; }
+      .dashboard-sidebar { border-radius:20px; }
+      .dashboard-side-link { font-size:12px;flex-basis:calc(50% - 5px); }
+    }
+  </style>
+
+</head>
+
+<body class="editorial-bg antialiased selection:bg-crimsonRich/15 selection:text-crimson">
+
+  <!-- 1. STICKY TOP NAVIGATION BAR -->
+  <header id="top-nav" class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-creamSand transition-shadow duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-18 sm:h-20 py-3">
+        <!-- CurHeart Brand Logo -->
+        <a href="#beranda" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-crimson text-cream flex items-center justify-center shadow-sm group-hover:bg-crimsonRich transition-colors">
+            <!-- Heart Emblem SVG -->
+            <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+              <path d="M12 11c0-2 1.8-3.5 3.8-3.5" class="text-creamSoft stroke-creamSoft" />
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-editorial text-xl sm:text-2xl font-bold tracking-tight text-crimson leading-none">
+              Cur<span class="text-crimsonRich">Heart</span>
+            </span>
+            <span class="text-[11px] font-medium text-muted tracking-wide mt-0.5 hidden sm:block">
+              Ruang Pulih &amp; Didengar
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Smooth-Scroll Links -->
+        <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-5 text-sm font-medium text-ink/85">
+          <a href="#beranda" class="hover:text-crimson transition-colors py-1">Beranda</a>
+          <a href="#layanan" class="hover:text-crimson transition-colors py-1">Layanan</a>
+          <a href="#konselor" class="hover:text-crimson transition-colors py-1">Konselor</a>
+          <a href="#artikel" class="hover:text-crimson transition-colors py-1">Artikel</a>
+          <a href="#booking" class="hover:text-crimson transition-colors py-1">Booking</a>
+          <a href="#privasi" class="hover:text-crimson transition-colors py-1">Privasi</a>
+        </nav>
+
+        <!-- Primary CTA + Mobile Hamburger -->
+        <div class="flex items-center gap-3">
+          <button type="button" data-open-role-picker class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-cream hover:bg-creamSoft text-ink text-sm font-semibold border border-creamSand shadow-sm transition-all duration-200">Login</button>
+          <a href="#booking" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-crimson hover:bg-crimsonRich text-cream text-sm font-semibold shadow-sm transition-all duration-200">Daftar</a>
+
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Buka Menu Navigasi"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+            class="md:hidden inline-flex items-center justify-center p-2.5 rounded-xl border border-creamSand bg-creamSoft text-crimson hover:bg-creamDeep/50 transition-colors"
+          >
+            <svg id="hamburger-icon" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            <svg id="close-menu-icon" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="md:hidden hidden border-t border-creamSand bg-cream px-4 py-4 space-y-2">
+      <a href="#beranda" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-creamSoft">Beranda</a>
+      <a href="#layanan" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-creamSoft">Layanan</a>
+      <a href="#konselor" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-creamSoft">Konselor</a>
+      <a href="#artikel" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-creamSoft">Artikel</a>
+      <a href="#booking" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-creamSoft">Booking</a>
+      <button type="button" data-open-login="client" class="mobile-nav-link block w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-creamSoft">Login Klien</button>
+      <button type="button" data-open-login="counselor" class="mobile-nav-link block w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-creamSoft">Login Konselor</button>
+      <div class="pt-2">
+        <a href="#booking" class="mobile-nav-link block w-full text-center px-4 py-3 rounded-full bg-crimson text-cream text-sm font-semibold">
+          Mulai Konseling Sekarang
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="public-main">
+    <!-- 2. HERO SECTION (Clean typography & CTAs without illustration box) -->
+    <section id="beranda" class="pt-12 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 public-hero-layout">
+        <div class="max-w-3xl space-y-6 sm:space-y-7 public-hero-copy">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-creamSoft border border-creamSand text-crimson text-xs sm:text-sm font-semibold tracking-wide uppercase">
+            <span class="w-2 h-2 rounded-full bg-crimsonRich"></span>
+            From Your Heavy Heart to Being Truly Heard
+          </div>
+
+          <h1 class="font-editorial text-3xl sm:text-5xl lg:text-[3.5rem] font-bold text-crimson leading-[1.15] tracking-tight">
+            From Your Heavy Heart to<br class="hero-title-break" /> <span class="italic text-crimsonRich font-semibold">Being Truly Heard</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-muted leading-relaxed max-w-2xl">
+            Kamu tidak harus menanggung lelah pikiran, cemas yang berulang, atau konflik batin sendirian. Di <strong class="text-ink font-semibold">CurHeart</strong>, setiap cerita disambut dengan empati mendalam, privasi terjaga, dan pendampingan konseling yang hangat serta terarah.
+          </p>
+
+          <!-- Dual CTAs -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
+            <a
+              href="#booking"
+              class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-crimson hover:bg-crimsonRich text-cream font-semibold text-sm sm:text-base shadow-soft transition-all duration-200"
+            >
+              <span>Jadwalkan Sesi Konseling</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+              </svg>
+            </a>
+            <a
+              href="#konselor"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-creamSoft hover:bg-creamSand text-crimson border border-creamSand font-semibold text-sm sm:text-base transition-all duration-200"
+            >
+              <span>Kenali Konselor Kami</span>
+            </a>
+          </div>
+
+          <!-- Quick Trust Stats -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 pt-5 border-t border-creamSand">
+            <div class="p-4 rounded-2xl bg-creamSoft/90 border border-creamSand">
+              <p class="font-editorial text-xl sm:text-2xl font-bold text-crimson">3 Konselor</p>
+              <p class="text-xs sm:text-sm text-muted mt-0.5">Pendamping pilihan yang berdedikasi</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-creamSoft/90 border border-creamSand">
+              <p class="font-editorial text-xl sm:text-2xl font-bold text-crimsonRich">100% Rahasia</p>
+              <p class="text-xs sm:text-sm text-muted mt-0.5">Boleh pakai nama samaran</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-creamSoft/90 border border-creamSand">
+              <p class="font-editorial text-xl sm:text-2xl font-bold text-crimson">Online &amp; Offline</p>
+              <p class="text-xs sm:text-sm text-muted mt-0.5">Jadwal fleksibel sesuai ritmemu</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. LAYANAN (SERVICES) SECTION -->
+    <section id="layanan" class="py-16 sm:py-24 bg-creamSoft/75 border-y border-creamSand">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10 sm:mb-14">
+          <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-crimsonRich">
+            Layanan Konseling
+          </span>
+          <h2 class="font-editorial text-2xl sm:text-4xl font-bold text-crimson mt-2">
+            Disesuaikan dengan Kebutuhan &amp; Tahap Hidupmu
+          </h2>
+          <p class="text-muted text-sm sm:text-base mt-3 leading-relaxed">
+            Klik salah satu kategori layanan di bawah ini untuk melihat rincian pendekatan, durasi sesi, dan siapa saja yang paling terbantu.
+          </p>
+        </div>
+
+        <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+          <!-- Populated dynamically via JS with accessible buttons & detail modal trigger -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. KONSELOR PILIHAN (3 FEATURED COUNSELORS) SECTION -->
+    <section id="konselor" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div class="max-w-2xl">
+            <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-crimsonRich">
+              Konselor Pilihan
+            </span>
+            <h2 class="font-editorial text-2xl sm:text-4xl font-bold text-crimson mt-2">
+              Temukan Pendamping yang Tepat untuk Ceritamu
+            </h2>
+            <p class="text-muted text-sm sm:text-base mt-2.5">
+              Kenali tiga konselor kami dan pilih langsung untuk mengisi formulir booking secara otomatis.
+            </p>
+          </div>
+
+          <!-- Filter Buttons -->
+          <div id="counselor-filters" role="group" aria-label="Filter Spesialisasi Konselor" class="flex flex-wrap gap-2">
+            <button type="button" data-filter="Semua" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-crimson text-cream transition-all cursor-pointer">
+              Semua
+            </button>
+            <button type="button" data-filter="Kecemasan & Stres" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-creamSoft hover:bg-creamSand text-ink border border-creamSand transition-all cursor-pointer">
+              Kecemasan &amp; Stres
+            </button>
+            <button type="button" data-filter="Relasi" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-creamSoft hover:bg-creamSand text-ink border border-creamSand transition-all cursor-pointer">
+              Relasi
+            </button>
+            <button type="button" data-filter="Akademik & Self-Esteem" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-creamSoft hover:bg-creamSand text-ink border border-creamSand transition-all cursor-pointer">
+              Akademik &amp; Self-Esteem
+            </button>
+          </div>
+        </div>
+
+        <div id="counselors-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. EDUKASI / ARTIKEL KESEHATAN MENTAL SECTION -->
+    <section id="artikel" class="py-16 sm:py-24 bg-creamSoft/75 border-y border-creamSand">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10 sm:mb-12">
+          <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-crimsonRich">
+            Edukasi &amp; Refleksi
+          </span>
+          <h2 class="font-editorial text-2xl sm:text-4xl font-bold text-crimson mt-2">
+            Bacaan Ringan untuk Merawat Pikiran Sehari-Hari
+          </h2>
+          <p class="text-muted text-sm sm:text-base mt-2.5">
+            Panduan praktis berbasis psikologi populer untuk membantumu mengenali emosi, mengatur batas sehat, dan menenangkan diri.
+          </p>
+        </div>
+
+        <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. INTERACTIVE BOOKING KONSELING SECTION -->
+    <section id="booking" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <!-- Left Info Column -->
+          <div class="lg:col-span-5 space-y-5">
+            <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-crimsonRich">
+              Reservasi Sesi
+            </span>
+            <h2 class="font-editorial text-2xl sm:text-4xl font-bold text-crimson leading-tight">
+              Mulai Langkah Pertamamu dengan Tenang
+            </h2>
+            <p class="text-muted text-sm sm:text-base leading-relaxed">
+              Isi formulir di samping untuk memesan sesi konseling. Kamu bebas menggunakan nama panggilan atau nama samaran agar merasa lebih nyaman.
+            </p>
+
+            <div class="space-y-3.5 pt-2">
+              <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-creamSoft border border-creamSand">
+                <div class="w-9 h-9 rounded-xl bg-crimson/10 text-crimson flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-semibold text-sm text-crimson">Kerahasiaan Terjaga</h3>
+                  <p class="text-xs sm:text-sm text-muted mt-0.5">Data dan isi percakapan sesi dilindungi standar etika profesi konseling.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-creamSoft border border-creamSand">
+                <div class="w-9 h-9 rounded-xl bg-crimsonRich/15 text-crimsonRich flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-semibold text-sm text-crimson">Konfirmasi Jadwal Cepat</h3>
+                  <p class="text-xs sm:text-sm text-muted mt-0.5">Tim koordinator CurHeart akan mengirimkan detail ruang sesi sesuai jadwal pilihanmu.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Form & Confirmation Card Column -->
+          <div class="lg:col-span-7">
+            <div class="rounded-3xl bg-creamSoft/85 border border-creamSand p-6 sm:p-8 shadow-soft">
+              <!-- Booking Form -->
+              <form id="booking-form" novalidate class="space-y-5">
+                <div id="form-alert" class="hidden p-4 rounded-2xl bg-red-100/90 border border-red-300 text-red-950 text-sm" role="alert"></div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                  <div>
+                    <label for="client-name" class="block text-sm font-semibold text-ink mb-1.5">
+                      Nama Samaran / Nama Lengkap <span class="text-crimsonRich">*</span>
+                    </label>
+                    <input
+                      id="client-name"
+                      name="clientName"
+                      type="text"
+                      required
+                      placeholder="Contoh: Nadira atau 'Bintang'"
+                      class="w-full px-4 py-2.5 rounded-xl bg-cream border border-creamSand focus:border-crimson focus:outline-none text-sm text-ink transition-colors"
+                    />
+                  </div>
+
+                  <div>
+                    <label for="client-contact" class="block text-sm font-semibold text-ink mb-1.5">
+                      Email / Nomor WhatsApp <span class="text-crimsonRich">*</span>
+                    </label>
+                    <input
+                      id="client-contact"
+                      name="clientContact"
+                      type="text"
+                      required
+                      placeholder="nama@email.com atau 0812xxxx"
+                      class="w-full px-4 py-2.5 rounded-xl bg-cream border border-creamSand focus:border-crimson focus:outline-none text-sm text-ink transition-colors"
+                    />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                  <div>
+                    <label for="service-select" class="block text-sm font-semibold text-ink mb-1.5">
+                      Topik / Layanan <span class="text-crimsonRich">*</span>
+                    </label>
+                    <select
+                      id="service-select"
+                      name="service"
+                      required
+                      class="w-full px-4 py-2.5 rounded-xl bg-cream border border-creamSand focus:border-crimson focus:outline-none text-sm text-ink transition-colors"
+                    >
+                      <option value="">Pilih topik layanan...</option>
+                      <option value="Konseling Individu">Konseling Individu</option>
+                      <option value="Konseling Pasangan & Keluarga">Konseling Pasangan &amp; Keluarga</option>
+                      <option value="Konseling Mahasiswa & Akademik">Konseling Mahasiswa &amp; Akademik</option>
+                      <option value="Self-Care & Manajemen Stres">Self-Care &amp; Manajemen Stres</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label for="counselor-select" class="block text-sm font-semibold text-ink mb-1.5">
+                      Pilihan Konselor <span class="text-crimsonRich">*</span>
+                    </label>
+                    <select
+                      id="counselor-select"
+                      name="counselor"
+                      required
+                      class="w-full px-4 py-2.5 rounded-xl bg-cream border border-creamSand focus:border-crimson focus:outline-none text-sm text-ink transition-colors"
+                    >
+                      <option value="">Pilih konselor...</option>
+                    </select>
+                    <div id="selected-counselor-whatsapp" class="hidden mt-3 rounded-2xl border border-[#d8eadf] bg-[#f1faf4] p-4" aria-live="polite">
+                      <p id="selected-counselor-whatsapp-text" class="text-sm text-ink leading-relaxed mb-3"></p>
+                      <a id="selected-counselor-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-full bg-[#16834b] hover:bg-[#116b3c] px-4 py-2.5 text-sm font-semibold text-white transition-colors">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.59 5.96L.06 24l6.28-1.65a11.9 11.9 0 0 0 5.72 1.46h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.46-8.42ZM12.07 21.8a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.85 9.85 0 0 1-1.51-5.27c0-5.45 4.44-9.89 9.89-9.89a9.8 9.8 0 0 1 6.99 2.9 9.8 9.8 0 0 1 2.9 6.99c0 5.45-4.44 9.89-9.9 9.89Zm5.43-7.41c-.3-.15-1.77-.87-2.04-.97-.28-.1-.48-.15-.68.15-.2.3-.78.97-.95 1.17-.18.2-.35.23-.65.08-.3-.15-1.26-.46-2.4-1.47-.89-.8-1.49-1.78-1.66-2.08-.18-.3-.02-.46.13-.61.13-.13.3-.35.45-.53.15-.18.2-.3.3-.5.1-.2.05-.38-.03-.53-.08-.15-.68-1.63-.93-2.23-.24-.58-.49-.5-.68-.51h-.58c-.2 0-.53.08-.8.38-.28.3-1.05 1.02-1.05 2.48s1.08 2.88 1.23 3.08c.15.2 2.12 3.24 5.14 4.54.72.31 1.28.5 1.72.64.72.23 1.37.2 1.88.12.58-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.18-1.42-.08-.13-.28-.2-.58-.35Z"/></svg>
+                        Chat WhatsApp
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                  <div>
+                    <label for="schedule-date" class="block text-sm font-semibold text-ink mb-1.5">
+                      Tanggal Pilihan <span class="text-crimsonRich">*</span>
+                    </label>
+                    <input
+                      id="schedule-date"
+                      name="scheduleDate"
+                      type="date"
+                      required
+                      class="w-full px-4 py-2.5 rounded-xl bg-cream border border-creamSand focus:border-crimson focus:outline-none text-sm text-ink transition-colors"
+                    />
+                  </div>
+
+                  <div>
+                    <label for="schedule-time" class="block text-sm font-semibold text-ink mb-1.5">
+                      Rentang Waktu (WIB) <span class="text-crimsonRich">*</span>
+                    </label>
+                    <select
+                      id="schedule-time"
+                      name="scheduleTime"
+                      required
+                      class="w-full px-4 py-2.5 rounded-xl bg-cream border border-creamSand focus:border-crimson focus:outline-none text-sm text-ink transition-colors"
+                    >
+                      <option value="">Pilih waktu sesi...</option>
+                      <option value="09:00 – 10:00 WIB">09:00 – 10:00 WIB (Pagi)</option>
+                      <option value="13:00 – 14:00 WIB">13:00 – 14:00 WIB (Siang)</option>
+                      <option value="16:00 – 17:00 WIB">16:00 – 17:00 WIB (Sore)</option>
+                      <option value="19:30 – 20:30 WIB">19:30 – 20:30 WIB (Malam)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Session Mode Radio Pills -->
+                <div>
+                  <span class="block text-sm font-semibold text-ink mb-2">
+                    Mode Sesi <span class="text-crimsonRich">*</span>
+                  </span>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <label class="flex items-center gap-3 p-3.5 rounded-2xl border border-creamSand bg-cream hover:bg-creamSoft cursor-pointer transition-colors has-[:checked]:border-crimson has-[:checked]:bg-crimson/5">
+                      <input type="radio" name="sessionMode" value="Online (Video / Voice Call)" checked class="accent-crimson w-4 h-4" />
+                      <div>
+                        <span class="block text-sm font-semibold text-ink">Online</span>
+                        <span class="block text-xs text-muted">Video Call atau Voice Call privat</span>
+                      </div>
+                    </label>
+                    <label class="flex items-center gap-3 p-3.5 rounded-2xl border border-creamSand bg-cream hover:bg-creamSoft cursor-pointer transition-colors has-[:checked]:border-crimson has-[:checked]:bg-crimson/5">
+                      <input type="radio" name="sessionMode" value="Tatap Muka (Ruang CurHeart)" class="accent-crimson w-4 h-4" />
+                      <div>
+                        <span class="block text-sm font-semibold text-ink">Tatap Muka</span>
+                        <span class="block text-xs text-muted">Sesi langsung di ruang nyaman</span>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Brief Notes -->
+                <div>
+                  <label for="session-notes" class="block text-sm font-semibold text-ink mb-1.5">
+                    Catatan Singkat (Opsional)
+                  </label>
+                  <textarea
+                    id="session-notes"
+                    name="notes"
+                    rows="3"
+                    placeholder="Ceritakan secara singkat hal yang sedang kamu rasakan atau harapanmu pada sesi pertama..."
+                    class="w-full px-4 py-2.5 rounded-xl bg-cream border border-creamSand focus:border-crimson focus:outline-none text-sm text-ink transition-colors resize-none"
+                  ></textarea>
+                </div>
+
+                <button
+                  type="submit"
+                  class="w-full py-3.5 px-6 rounded-full bg-crimson hover:bg-crimsonRich text-cream font-semibold text-sm sm:text-base shadow-soft transition-all duration-200 cursor-pointer"
+                >
+                  Konfirmasi Permintaan Jadwal
+                </button>
+              </form>
+
+              <!-- Instant Confirmation Summary Card (Hidden until form is validly submitted) -->
+              <div id="booking-confirmation" class="hidden space-y-6">
+                <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-crimson/8 border border-crimson/20">
+                  <div class="w-10 h-10 rounded-full bg-crimson text-cream flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-crimsonRich">Permintaan Sesi Tercatat</p>
+                    <h3 class="font-editorial text-xl font-bold text-ink mt-0.5">
+                      Terima kasih sudah mengambil langkah untuk dirimu sendiri.
+                    </h3>
+                    <p class="text-xs sm:text-sm text-muted mt-1">
+                      Berikut ringkasan jadwal konselingmu. Kode referensi: <span id="conf-code" class="font-mono font-semibold text-crimson"></span>
+                    </p>
+                  </div>
+                </div>
+
+                <dl id="conf-details" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 bg-cream p-5 rounded-2xl border border-creamSand text-sm">
+                  <!-- Populated dynamically via JS -->
+                </dl>
+
+                <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                  <button
+                    id="edit-booking-btn"
+                    type="button"
+                    class="flex-1 py-3 px-5 rounded-full border border-creamSand bg-cream hover:bg-creamSoft text-ink font-semibold text-sm transition-colors cursor-pointer"
+                  >
+                    Ubah Data Formulir
+                  </button>
+                  <button
+                    id="new-booking-btn"
+                    type="button"
+                    class="flex-1 py-3 px-5 rounded-full bg-crimson hover:bg-crimsonRich text-cream font-semibold text-sm transition-colors cursor-pointer"
+                  >
+                    Ajukan Jadwal Lain
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ ACCORDION SECTION -->
+    <section id="faq" class="py-16 sm:py-24 bg-creamSoft/75 border-t border-creamSand">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-xl mx-auto mb-10 sm:mb-12">
+          <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-crimsonRich">
+            Pertanyaan Umum
+          </span>
+          <h2 class="font-editorial text-2xl sm:text-4xl font-bold text-crimson mt-2">
+            Hal-Hal yang Sering Ditanyakan
+          </h2>
+        </div>
+
+        <div id="faq-list" class="space-y-3.5">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CLEAN FOOTER IN INDONESIAN -->
+  <footer id="public-footer" class="bg-crimsonDark text-cream pt-14 pb-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-cream/15">
+        <div id="privasi" class="md:col-span-5 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <span class="font-editorial text-2xl font-bold text-cream">
+              Cur<span class="text-creamDeep">Heart</span>
+            </span>
+          </div>
+          <p class="text-xs uppercase tracking-wider text-creamDeep font-semibold">
+            From Your Heavy Heart to Being Truly Heard
+          </p>
+          <p class="text-sm text-cream/85 leading-relaxed max-w-sm">
+            Platform konseling dan pendampingan kesehatan mental yang hangat, aman, dan berpusat pada pemulihan emosional yang berkelanjutan.
+          </p>
+          <p class="text-xs text-cream/70 pt-1">
+            Jika kamu berada dalam kondisi darurat krisis diri, segera hubungi layanan darurat setempat atau hotline krisis terdekat.
+          </p>
+        </div>
+
+        <div class="md:col-span-3 space-y-2.5 text-sm">
+          <p class="font-semibold text-creamDeep uppercase tracking-wider text-xs">Navigasi</p>
+          <ul class="space-y-2 text-cream/85">
+            <li><a href="#beranda" class="hover:text-cream transition-colors">Beranda</a></li>
+            <li><a href="#layanan" class="hover:text-cream transition-colors">Layanan</a></li>
+            <li><a href="#konselor" class="hover:text-cream transition-colors">Konselor</a></li>
+            <li><a href="#artikel" class="hover:text-cream transition-colors">Artikel</a></li>
+            <li><a href="#booking" class="hover:text-cream transition-colors">Booking Konseling</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4 space-y-2.5 text-sm">
+          <p class="font-semibold text-creamDeep uppercase tracking-wider text-xs">Kontak &amp; Jam Layanan</p>
+          <p class="text-cream/85">Email: halo@curheart.id</p>
+          <p class="text-cream/85">Senin – Minggu: 08.30 – 21.30 WIB</p>
+          <p class="text-cream/85">Sesi Online (Seluruh Indonesia) &amp; Tatap Muka Terjadwal</p>
+        </div>
+      </div>
+
+      <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream/70">
+        <p>&copy; <span id="footer-year">2026</span> CurHeart. Seluruh hak cipta dilindungi.</p>
+        <p>Dibuat dengan empati untuk ruang tumbuh yang lebih tenang.</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- POST-LOGIN AREA: DASHBOARD TERPISAH UNTUK KLIEN DAN KONSELOR -->
+  <section id="member-dashboard" class="hidden min-h-screen bg-creamSoft/60">
+    <header class="dashboard-topbar bg-cream/95 border-b border-creamSand shadow-sm">
+      <div class="dashboard-top-inner max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-crimson text-cream flex items-center justify-center shadow-sm">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          </div>
+          <div>
+            <div class="font-editorial text-xl font-bold text-crimson leading-none">Cur<span class="text-crimsonRich">Heart</span></div>
+            <div class="text-[11px] text-muted mt-1">Ruang Aman &amp; Didengar</div>
+          </div>
+        </div>
+        <nav class="dashboard-header-links hidden md:flex items-center gap-6 text-sm font-medium text-slate-600" aria-label="Navigasi portal">
+          <a href="#dashboard-home" data-dashboard-home>Beranda</a>
+          <a href="#layanan" data-back-to-site>Layanan</a>
+          <a href="#konselor" data-back-to-site>Konselor</a>
+          <a href="#privasi" data-back-to-site>Privasi</a>
+        </nav>
+        <div class="flex items-center gap-3 sm:gap-4">
+          <div class="text-right hidden sm:block">
+            <p id="dashboard-role-label" class="text-xs font-bold uppercase tracking-wider text-crimson">Portal Anggota</p>
+            <p id="dashboard-email" class="text-xs text-muted mt-0.5">akun@email.com</p>
+          </div>
+          <button type="button" data-logout class="px-4 py-2.5 rounded-2xl border border-creamSand bg-white text-crimson text-sm font-semibold hover:bg-creamSoft transition-colors">Keluar</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="dashboard-workspace">
+      <aside class="dashboard-sidebar" aria-label="Menu dashboard">
+        <div class="dashboard-sidebar-brand"><span class="sidebar-heart">♡</span><span>CurHeart</span></div>
+        <div data-sidebar-role="client">
+          <p class="sidebar-caption">RUANG PRIBADIMU</p>
+          <a href="#dashboard-home" class="dashboard-side-link active" data-dashboard-home>⌂ <span>Beranda</span></a>
+          <button type="button" class="dashboard-side-link" data-dashboard-counselors>⌕ <span>Cari Konselor</span></button>
+          <a href="#dashboard-profile-card" class="dashboard-side-link">♙ <span>Profil</span></a>
+          <a href="#dashboard-help-note" class="dashboard-side-link">♡ <span>Bantuan</span></a>
+        </div>
+        <div data-sidebar-role="counselor" class="hidden">
+          <p class="sidebar-caption">RUANG KERJA</p>
+          <a href="#dashboard-home" class="dashboard-side-link active" data-dashboard-home>⌂ <span>Beranda</span></a>
+          <a href="#counselor-dashboard-title" class="dashboard-side-link">▣ <span>Jadwal</span></a>
+          <a href="#counselor-request-card" class="dashboard-side-link">♧ <span>Permintaan Klien</span></a>
+          <a href="#counselor-profile-card" class="dashboard-side-link">♙ <span>Profil</span></a>
+          <a href="#dashboard-help-note" class="dashboard-side-link">♡ <span>Bantuan</span></a>
+        </div>
+        <div class="sidebar-support-card"><span>🌷</span><strong>Ruang aman untuk bertumbuh</strong><p>Semua proses dapat dimulai dari satu langkah kecil.</p></div>
+      </aside>
+      <main id="dashboard-home" class="dashboard-main max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-crimsonRich">Area Anggota CurHeart</p>
+          <h1 class="font-editorial text-3xl sm:text-4xl font-bold text-crimson mt-2">Hai, <span id="dashboard-user-name">Teman</span> 👋</h1>
+          <p id="dashboard-intro" class="text-sm sm:text-base text-muted mt-2 max-w-2xl">Selamat datang kembali di ruang amanmu.</p>
+        </div>
+        <span class="inline-flex items-center gap-2 self-start sm:self-auto rounded-full border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-900">
+          <span class="w-2 h-2 rounded-full bg-amber-500"></span> Mode pratinjau
+        </span>
+      </div>
+
+      <!-- DASHBOARD KLIEN -->
+      <section id="client-dashboard" class="hidden space-y-6" aria-labelledby="client-dashboard-title">
+        <h2 id="client-dashboard-title" class="sr-only">Dashboard Klien</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+          <article class="rounded-3xl bg-white border border-creamSand p-5 shadow-card">
+            <div class="w-10 h-10 rounded-2xl bg-rose-50 text-crimson flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M8 2v4m8-4v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14H3V6a2 2 0 0 1 2-2Z"/></svg>
+            </div>
+            <p class="text-sm text-muted">Konseling mendatang</p>
+            <p class="font-editorial text-3xl text-crimson font-bold mt-1">0 sesi</p>
+            <p class="text-xs text-muted mt-2">Belum ada jadwal pada akun demo ini.</p>
+          </article>
+          <article class="rounded-3xl bg-white border border-creamSand p-5 shadow-card">
+            <div class="w-10 h-10 rounded-2xl bg-rose-50 text-crimson flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-8-4.4-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.6-8 11-8 11Z"/></svg>
+            </div>
+            <p class="text-sm text-muted">Ruang perjalanan</p>
+            <p class="font-editorial text-2xl text-crimson font-bold mt-1">Mulai perlahan</p>
+            <p class="text-xs text-muted mt-2">Setiap langkah kecil tetap berarti.</p>
+          </article>
+          <article class="rounded-3xl bg-white border border-creamSand p-5 shadow-card sm:col-span-2 xl:col-span-1">
+            <div class="w-10 h-10 rounded-2xl bg-rose-50 text-crimson flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <p class="text-sm text-muted">Privasi akun</p>
+            <p class="font-editorial text-2xl text-crimson font-bold mt-1">Ruang pribadimu</p>
+            <p class="text-xs text-muted mt-2">Data akun nyata belum terhubung dalam pratinjau ini.</p>
+          </article>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-5">
+          <article class="lg:col-span-3 rounded-3xl bg-white border border-creamSand p-6 sm:p-7 shadow-card">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-crimsonRich">Jadwal konseling</p>
+                <h3 class="font-editorial text-2xl font-bold text-crimson mt-1">Sesi berikutnya</h3>
+              </div>
+              <span class="rounded-full bg-creamSoft px-3 py-1.5 text-xs text-muted font-semibold">Belum ada jadwal</span>
+            </div>
+            <div class="mt-6 rounded-2xl border border-dashed border-creamDeep bg-creamSoft/50 px-5 py-8 text-center">
+              <div class="mx-auto w-12 h-12 rounded-2xl bg-white border border-creamSand text-crimson flex items-center justify-center">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M8 2v4m8-4v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14H3V6a2 2 0 0 1 2-2Z"/></svg>
+              </div>
+              <p class="font-semibold text-ink mt-4">Belum ada sesi yang dijadwalkan</p>
+              <p class="text-sm text-muted mt-1 max-w-md mx-auto">Saat kamu siap, pilih layanan dan konselor yang paling sesuai dengan kebutuhanmu.</p>
+              <button type="button" data-dashboard-booking class="mt-5 inline-flex items-center justify-center px-5 py-3 rounded-full bg-crimson hover:bg-crimsonRich text-cream text-sm font-semibold transition-colors">Buat Booking Konseling</button>
+            </div>
+          </article>
+
+          <article class="lg:col-span-2 rounded-3xl bg-crimsonDark text-cream p-6 sm:p-7 shadow-card">
+            <p class="text-xs font-bold uppercase tracking-wider text-creamDeep">Pengingat lembut</p>
+            <h3 class="font-editorial text-2xl font-bold mt-2">Kamu boleh mengambil jeda.</h3>
+            <p class="text-sm text-cream/80 leading-relaxed mt-3">Tidak perlu menyelesaikan semuanya hari ini. Datang dengan cerita yang masih berantakan pun tidak apa-apa.</p>
+            <div class="border-t border-cream/15 mt-6 pt-5">
+              <p class="text-xs text-creamDeep">Butuh melihat informasi layanan?</p>
+              <button type="button" data-back-to-site class="mt-3 text-sm font-semibold underline underline-offset-4 hover:text-creamDeep">Kembali ke website CurHeart</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- DASHBOARD KONSELOR -->
+      <section id="counselor-dashboard" class="hidden space-y-6" aria-labelledby="counselor-dashboard-title">
+        <h2 id="counselor-dashboard-title" class="sr-only">Dashboard Konselor</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+          <article class="rounded-3xl bg-white border border-creamSand p-5 shadow-card">
+            <p class="text-sm text-muted">Permintaan baru</p>
+            <p class="font-editorial text-3xl text-crimson font-bold mt-2">0</p>
+            <p class="text-xs text-muted mt-2">Belum ada permintaan pada data demo.</p>
+          </article>
+          <article class="rounded-3xl bg-white border border-creamSand p-5 shadow-card">
+            <p class="text-sm text-muted">Sesi hari ini</p>
+            <p class="font-editorial text-3xl text-crimson font-bold mt-2">0</p>
+            <p class="text-xs text-muted mt-2">Jadwal belum terhubung ke sistem.</p>
+          </article>
+          <article class="rounded-3xl bg-white border border-creamSand p-5 shadow-card sm:col-span-2 xl:col-span-1">
+            <p class="text-sm text-muted">Status portal</p>
+            <p class="font-editorial text-2xl text-crimson font-bold mt-2">Pratinjau UI</p>
+            <p class="text-xs text-muted mt-2">Belum menjadi sistem operasional.</p>
+          </article>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-5">
+          <article id="counselor-request-card" class="lg:col-span-3 rounded-3xl bg-white border border-creamSand p-6 sm:p-7 shadow-card">
+            <p class="text-xs font-bold uppercase tracking-wider text-crimsonRich">Ruang kerja konselor</p>
+            <h3 class="font-editorial text-2xl font-bold text-crimson mt-1">Permintaan konseling</h3>
+            <div class="mt-6 rounded-2xl border border-dashed border-creamDeep bg-creamSoft/50 px-5 py-8 text-center">
+              <div class="mx-auto w-12 h-12 rounded-2xl bg-white border border-creamSand text-crimson flex items-center justify-center">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m7-9a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm13 9v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <p class="font-semibold text-ink mt-4">Belum ada permintaan masuk</p>
+              <p class="text-sm text-muted mt-1 max-w-md mx-auto">Ketika backend tersedia, daftar klien dan permintaan sesi akan muncul di bagian ini.</p>
+            </div>
+          </article>
+          <article id="counselor-profile-card" class="lg:col-span-2 rounded-3xl bg-white border border-creamSand p-6 sm:p-7 shadow-card">
+            <p class="text-xs font-bold uppercase tracking-wider text-crimsonRich">Akses cepat</p>
+            <h3 class="font-editorial text-2xl font-bold text-crimson mt-1">Informasi portal</h3>
+            <div class="mt-5 space-y-3 text-sm text-muted leading-relaxed">
+              <div class="rounded-2xl bg-creamSoft p-4"><p class="font-semibold text-ink">Profil konselor</p><p class="mt-1">Profil dan jadwal praktik akan dikelola melalui sistem akun.</p></div>
+              <div class="rounded-2xl bg-creamSoft p-4"><p class="font-semibold text-ink">Data klien</p><p class="mt-1">Informasi klien hanya boleh ditampilkan setelah sistem autentikasi dan izin akses disiapkan.</p></div>
+            </div>
+            <button type="button" data-back-to-site class="mt-5 text-sm font-semibold text-crimson underline underline-offset-4">Kembali ke website CurHeart</button>
+          </article>
+        </div>
+      </section>
+
+      <p id="dashboard-help-note" class="mt-8 text-xs text-muted leading-relaxed border-t border-creamSand pt-5">Catatan: dashboard ini adalah simulasi tampilan. Login belum memverifikasi akun, jadwal, atau data klien. Jangan gunakan untuk menyimpan atau mengelola informasi kesehatan maupun informasi pribadi yang nyata sebelum backend aman tersedia.</p>
+      </main>
+    </div>
+  </section>
+
+  <!-- PILIH JALUR LOGIN -->
+  <div id="role-picker-modal" class="modal-backdrop role-picker-backdrop fixed inset-0 z-[65] flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="role-picker-title">
+    <div class="modal-panel role-picker-panel w-full max-w-2xl rounded-[2rem] bg-white border border-white/70 shadow-elevated overflow-hidden">
+      <div class="p-6 sm:p-8 text-center role-picker-heading">
+        <button type="button" data-close-role-picker aria-label="Tutup pilihan login" class="absolute top-5 right-5 p-2 rounded-full bg-white/80 text-slate-600 border border-creamSand">✕</button>
+        <span class="login-kicker">SELAMAT DATANG DI CURHEART</span>
+        <h2 id="role-picker-title" class="font-editorial text-3xl sm:text-4xl font-bold text-slate-800 mt-3">Masuk sebagai siapa?</h2>
+        <p class="text-sm text-slate-500 mt-2">Pilih portal sesuai peranmu untuk melanjutkan.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 px-6 pb-7 sm:px-8 sm:pb-8">
+        <button type="button" data-open-login="client" class="role-choice-card text-left rounded-3xl p-6 border border-rose-100 bg-gradient-to-br from-rose-50 to-white hover:from-rose-100 transition-all">
+          <span class="role-choice-icon">♡</span><span class="block text-lg font-bold text-slate-800 mt-4">Saya Klien</span><span class="block text-sm text-slate-500 mt-1 leading-relaxed">Cari konselor, buat janji, dan kelola perjalanan konselingmu.</span><span class="block mt-5 text-sm font-bold text-indigo-600">Login Klien →</span>
+        </button>
+        <button type="button" data-open-login="counselor" class="role-choice-card text-left rounded-3xl p-6 border border-rose-100 bg-gradient-to-br from-rose-50 to-white hover:from-rose-100 transition-all">
+          <span class="role-choice-icon counselor-icon">✧</span><span class="block text-lg font-bold text-slate-800 mt-4">Saya Konselor</span><span class="block text-sm text-slate-500 mt-1 leading-relaxed">Akses ringkasan sesi, permintaan konseling, dan profil praktik.</span><span class="block mt-5 text-sm font-bold text-fuchsia-600">Login Konselor →</span>
+        </button>
+      </div>
+      <p class="text-center text-xs text-slate-400 px-6 pb-6">Kamu bisa kembali ke halaman utama kapan saja.</p>
+    </div>
+  </div>
+
+  <!-- LOGIN KLIEN: FORM TERPISAH -->
+  <div id="client-login-modal" class="modal-backdrop fixed inset-0 z-[60] flex items-center justify-center p-4 bg-crimsonDark/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="client-login-title">
+    <div class="modal-panel relative w-full max-w-md rounded-3xl bg-cream border border-creamSand shadow-elevated overflow-hidden">
+      <div class="flex items-start justify-between gap-4 px-6 py-5 border-b border-creamSand bg-creamSoft/80">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-crimsonRich">Area Anggota · Klien</span>
+          <h2 id="client-login-title" class="font-editorial text-2xl font-bold text-crimson mt-1">Login Klien</h2>
+          <p class="text-sm text-muted mt-1">Masuk untuk melihat perjalanan dan jadwal konselingmu.</p>
+        </div>
+        <button type="button" data-close-login aria-label="Tutup login klien" class="p-2 rounded-full bg-cream hover:bg-creamSand text-ink border border-creamSand">✕</button>
+      </div>
+      <div class="p-6 space-y-5">
+        <form data-login-form="client" class="space-y-4">
+          <div><label for="client-login-email" class="block text-sm font-semibold text-ink mb-1.5">Email klien</label><input id="client-login-email" name="email" type="email" autocomplete="username" required placeholder="nama@email.com" class="w-full px-4 py-3 rounded-xl bg-white border border-creamSand focus:border-crimson focus:outline-none text-sm"></div>
+          <p data-login-feedback class="hidden rounded-xl p-3 text-sm bg-amber-50 border border-amber-200 text-amber-900" role="status"></p>
+          <button type="submit" class="w-full py-3 rounded-full bg-crimson hover:bg-crimsonRich text-cream font-semibold text-sm transition-colors">Masuk sebagai Klien</button>
+        </form>
+        <div class="border-t border-creamSand pt-4 text-center space-y-2"><p class="text-xs text-muted">Masuk sebagai bagian dari tim CurHeart?</p><button type="button" data-switch-login="counselor" class="text-sm font-semibold text-crimson hover:text-crimsonRich">Buka Login Konselor</button></div>
+        <p class="text-xs text-muted leading-relaxed">Mode demo: cukup masukkan email yang valid untuk membuka pratinjau dashboard. Email tidak diverifikasi atau disimpan.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOGIN KONSELOR: FORM TERPISAH -->
+  <div id="counselor-login-modal" class="modal-backdrop fixed inset-0 z-[60] flex items-center justify-center p-4 bg-crimsonDark/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="counselor-login-title">
+    <div class="modal-panel relative w-full max-w-md rounded-3xl bg-cream border border-creamSand shadow-elevated overflow-hidden">
+      <div class="flex items-start justify-between gap-4 px-6 py-5 border-b border-creamSand bg-creamSoft/80">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-crimsonRich">Area Anggota · Konselor</span>
+          <h2 id="counselor-login-title" class="font-editorial text-2xl font-bold text-crimson mt-1">Portal Konselor</h2>
+          <p class="text-sm text-muted mt-1">Masuk untuk melihat ringkasan sesi dan permintaan konseling.</p>
+        </div>
+        <button type="button" data-close-login aria-label="Tutup login konselor" class="p-2 rounded-full bg-cream hover:bg-creamSand text-ink border border-creamSand">✕</button>
+      </div>
+      <div class="p-6 space-y-5">
+        <form data-login-form="counselor" class="space-y-4">
+          <div><label for="counselor-login-email" class="block text-sm font-semibold text-ink mb-1.5">Email konselor</label><input id="counselor-login-email" name="email" type="email" autocomplete="username" required placeholder="nama@email.com" class="w-full px-4 py-3 rounded-xl bg-white border border-creamSand focus:border-crimson focus:outline-none text-sm"></div>
+          <p data-login-feedback class="hidden rounded-xl p-3 text-sm bg-amber-50 border border-amber-200 text-amber-900" role="status"></p>
+          <button type="submit" class="w-full py-3 rounded-full bg-crimson hover:bg-crimsonRich text-cream font-semibold text-sm transition-colors">Masuk ke Portal Konselor</button>
+        </form>
+        <div class="border-t border-creamSand pt-4 text-center space-y-2"><p class="text-xs text-muted">Mengakses layanan sebagai klien?</p><button type="button" data-switch-login="client" class="text-sm font-semibold text-crimson hover:text-crimsonRich">Buka Login Klien</button></div>
+        <p class="text-xs text-muted leading-relaxed">Mode demo: cukup masukkan email yang valid untuk membuka pratinjau dashboard. Email tidak diverifikasi atau disimpan.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DETAIL LAYANAN & READER ARTIKEL -->
+  <div id="info-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-crimsonDark/60 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel relative w-full max-w-2xl rounded-3xl bg-cream border border-creamSand shadow-elevated overflow-hidden max-h-[88vh] flex flex-col">
+      <!-- Modal Header -->
+      <div class="flex items-start justify-between gap-4 px-6 py-5 border-b border-creamSand bg-creamSoft/80">
+        <div>
+          <span id="modal-badge" class="inline-block text-xs font-semibold uppercase tracking-wider text-crimsonRich mb-1"></span>
+          <h3 id="modal-title" class="font-editorial text-xl sm:text-2xl font-bold text-crimson leading-snug"></h3>
+        </div>
+        <button
+          id="close-modal-btn"
+          type="button"
+          aria-label="Tutup jendela detail"
+          class="p-2 rounded-full bg-cream hover:bg-creamSand text-ink border border-creamSand transition-colors shrink-0 cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div id="modal-body" class="px-6 py-5 overflow-y-auto custom-scroll space-y-4 text-sm sm:text-base text-ink/90 leading-relaxed">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Modal Footer -->
+      <div id="modal-footer" class="px-6 py-4 border-t border-creamSand bg-creamSoft/80 flex items-center justify-end gap-3">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- APPLICATION DATA & INTERACTIVE LOGIC -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ==========================================
+      // 1. DATA LAYANAN, KONSELOR, ARTIKEL & FAQ
+      // ==========================================
+      const SERVICES_DATA = [
+        {
+          id: 'individu',
+          title: 'Konseling Individu',
+          shortDesc: 'Ruang privat satu-lawan-satu untuk mengurai kecemasan, overthinking, duka, atau rasa hampa yang sulit dibagikan ke sekitar.',
+          duration: '60 Menit / Sesi',
+          approach: 'Cognitive Behavioral Therapy (CBT), Acceptance & Commitment Therapy (ACT), & Pendekatan Humanis',
+          suitableFor: 'Dewasa muda & pekerja yang mengalami kelelahan emosional, kecemasan berlebih, atau transisi hidup.',
+          highlights: [
+            'Mengenali pola pikir otomatis yang memicu stres berkepanjangan',
+            'Membangun strategi regulasi emosi yang realistis di keseharian',
+            'Dapat dilakukan memakai nama samaran demi kenyamanan penuh'
+          ]
+        },
+        {
+          id: 'relasi',
+          title: 'Konseling Pasangan & Keluarga',
+          shortDesc: 'Membantu pasangan maupun anggota keluarga memperbaiki komunikasi, menyembuhkan luka kepercayaan, dan menetapkan batas sehat.',
+          duration: '75 Menit / Sesi',
+          approach: 'Emotionally Focused Therapy (EFT) & Komunikasi Asertif Berbasis Kelekatan',
+          suitableFor: 'Pasangan pacaran/menikah, orang tua & remaja, atau dinamika keluarga besar.',
+          highlights: [
+            'Belajar menyampaikan kebutuhan tanpa saling menyalahkan',
+            'Mengurai konflik berulang akibat miskomunikasi atau ekspektasi',
+            'Memperkuat kelekatan emosional dan rasa saling menghargai'
+          ]
+        },
+        {
+          id: 'akademik',
+          title: 'Konseling Mahasiswa & Akademik',
+          shortDesc: 'Pendampingan bagi pelajar dan mahasiswa menghadapi tekanan tugas akhir, burnout akademik, kebingungan arah karier, serta krisis percaya diri.',
+          duration: '50–60 Menit / Sesi',
+          approach: 'Solution-Focused Brief Therapy (SFBT) & Penguatan Self-Compassion',
+          suitableFor: 'Mahasiswa tingkat akhir, pelajar perantauan, atau fresh graduate yang merasa tertinggal.',
+          highlights: [
+            'Mengatasi prokrastinasi yang berakar dari perfeksionisme & takut gagal',
+            'Menata ulang ritme belajar serta memulihkan rasa percaya diri',
+            'Menyusun langkah kecil yang terukur tanpa tekanan berlebihan'
+          ]
+        },
+        {
+          id: 'selfcare',
+          title: 'Self-Care & Manajemen Stres',
+          shortDesc: 'Sesi terarah untuk merancang rutinitas pemulihan diri, mengelola kelelahan kerja (burnout), dan menjaga keseimbangan hidup.',
+          duration: '50 Menit / Sesi',
+          approach: 'Mindfulness-Based Stress Reduction (MBSR) & Perancangan Batasan Sehat',
+          suitableFor: 'Individu dengan ritme kerja padat, caregiver, atau siapa saja yang ingin kembali memprioritaskan diri.',
+          highlights: [
+            'Memetakan pemicu stres utama dan tanda awal kelelahan mental',
+            'Menyusun kebiasaan pemulihan harian yang tidak membebani waktu',
+            'Melatih seni mengatakan "tidak" secara hangat dan tegas'
+          ]
+        }
+      ];
+
+      const COUNSELORS_DATA = [
+        {
+          id: 'yudha-agas-sanjaya',
+          name: 'Yudha Agas Sanjaya S.Pd',
+          whatsapp: '0895354818877',
+          role: 'Konselor Kecemasan & Manajemen Stres',
+          category: 'Kecemasan & Stres',
+          serviceDefault: 'Self-Care & Manajemen Stres',
+          availability: 'Tersedia Minggu Ini',
+          availTone: 'bg-crimson/10 text-crimson border-crimson/25',
+          initials: 'YA',
+          avatarBg: 'bg-crimson text-cream',
+          experience: 'Pendampingan Terarah & Empatik',
+          bio: 'Mendampingi individu yang mengalami tekanan emosional, overthinking, serta kelelahan mental dengan pendekatan yang tenang, terstruktur, dan suportif.',
+          tags: ['Kecemasan & Stres', 'Regulasi Emosi', 'Manajemen Beban']
+        },
+        {
+          id: 'faira-teja-chelsia-aprilian',
+          name: 'Faira Teja Chelsia Aprilian, S.Pd.',
+          whatsapp: '0895374904038',
+          role: 'Konselor Relasi & Komunikasi Emosional',
+          category: 'Relasi',
+          serviceDefault: 'Konseling Pasangan & Keluarga',
+          availability: 'Tersedia Minggu Ini',
+          availTone: 'bg-crimsonRich/12 text-crimsonRich border-crimsonRich/25',
+          initials: 'FT',
+          avatarBg: 'bg-crimsonRich text-cream',
+          experience: 'Pendampingan Relasi & Batas Sehat',
+          bio: 'Membantu mengurai dinamika hubungan, kesalahpahaman komunikasi, serta membangun batas emosional yang sehat dan saling menghargai.',
+          tags: ['Relasi', 'Komunikasi', 'Batas Sehat']
+        },
+        {
+          id: 'sachira-fauziah',
+          name: 'Sachira Fauziah, S.Pd.',
+          whatsapp: '085710826512',
+          role: 'Konselor Akademik & Pengembangan Diri',
+          category: 'Akademik & Self-Esteem',
+          serviceDefault: 'Konseling Mahasiswa & Akademik',
+          availability: 'Tersedia Minggu Ini',
+          availTone: 'bg-crimsonDeep/12 text-crimsonDeep border-crimsonDeep/25',
+          initials: 'SF',
+          avatarBg: 'bg-crimsonDeep text-cream',
+          experience: 'Pendampingan Studi & Kepercayaan Diri',
+          bio: 'Menemani pelajar, mahasiswa, dan dewasa muda menghadapi tekanan akademik, keraguan diri, serta proses menumbuhkan self-esteem yang lebih ramah.',
+          tags: ['Akademik & Self-Esteem', 'Percaya Diri', 'Arah Tujuan']
+        }
+      ];
+
+      const ARTICLES_DATA = [
+        {
+          id: 'mengenal-tanda-burnout',
+          category: 'Manajemen Stres',
+          readTime: '4 menit baca',
+          title: 'Bukan Sekadar Malas: Mengenali Sinyal Awal Kelelahan Emosional',
+          summary: 'Saat istirahat tidur semalam saja tidak lagi mengembalikan semangat, tubuh dan pikiranmu mungkin sedang meminta jeda yang lebih bermakna.',
+          paragraphs: [
+            'Banyak orang mengira kelelahan mental selalu tampak seperti menangis terus-menerus atau tidak bisa bangun dari tempat tidur. Padahal, kelelahan emosional sering hadir secara sunyi: mudah tersinggung oleh hal kecil, merasa hampa meski target tercapai, atau menunda pekerjaan ringan karena pikiran terasa penuh.',
+            'Langkah pertama yang paling membantu adalah berhenti menghakimi diri sendiri. Melabeli diri sebagai "pemalas" hanya menambah beban emosi di atas kelelahan yang sudah ada. Cobalah bertanya dengan lembut: bagian mana dari hidupku akhir-akhir ini yang menuntut terlalu banyak tanpa ruang bernapas?',
+            'Pemulihan tidak harus langsung besar. Mulailah dengan jeda 10 menit tanpa layar di sela aktivitas, menyederhanakan daftar prioritas harian, atau membicarakannya dengan orang terpercaya maupun konselor.'
+          ]
+        },
+        {
+          id: 'batas-sehat-relasi',
+          category: 'Relasi & Batasan',
+          readTime: '5 menit baca',
+          title: 'Belajar Mengatakan "Tidak" Tanpa Rasa Bersalah Berlebihan',
+          summary: 'Menetapkan batasan sehat bukan berarti berhenti peduli; justru cara menjaga agar kepedulianmu tetap tulus dan tidak habis terkuras.',
+          paragraphs: [
+            'Kebiasaan mengiyakan semua permintaan demi menjaga keharmonisan sering kali berujung pada rasa lelah tersembunyi dan kekecewaan. Seiring waktu, jarak emosional justru muncul karena kita merasa tidak lagi punya ruang untuk diri sendiri.',
+            'Batasan yang sehat bersifat jelas, tenang, dan tidak menghakimi. Kamu bisa menggunakan kalimat sederhana seperti, "Aku senang bisa membantu, tapi untuk minggu ini tenagaku belum cukup—bagaimana kalau kita bahas lagi minggu depan?"',
+            'Wajar jika di awal muncul rasa canggung atau tidak enak hati. Perasaan tersebut akan mereda seiring dirimu terbiasa memperlakukan energi dan waktu pribadimu sebagai sesuatu yang berharga.'
+          ]
+        },
+        {
+          id: 'menenangkan-overthinking',
+          category: 'Kesadaran Diri',
+          readTime: '4 menit baca',
+          title: 'Teknik Grounding 5-4-3-2-1 Saat Pikiran Berputar Terlalu Cepat',
+          summary: 'Latihan indrawi sederhana untuk mengembalikan fokus ke masa kini ketika kecemasan mulai menarikmu ke skenario masa depan.',
+          paragraphs: [
+            'Kecemasan sering bekerja dengan mengajak pikiran melompat ke berbagai kemungkinan buruk yang belum tentu terjadi. Tubuh pun ikut merespons seolah bahaya sedang berlangsung di depan mata.',
+            'Teknik 5-4-3-2-1 membantu mengarahkan kembali perhatian ke lingkungan fisik yang aman saat ini: sebutkan 5 benda yang bisa kamu lihat, 4 hal yang bisa kamu sentuh, 3 suara yang terdengar, 2 aroma di sekitarmu, dan 1 napas dalam yang perlahan.',
+            'Lakukan latihan ini sambil menapakkan kedua kaki di lantai. Dengan memberi sinyal aman pada sistem saraf, ruang kejernihan berpikir biasanya perlahan kembali.'
+          ]
+        }
+      ];
+
+      const FAQ_DATA = [
+        {
+          question: 'Apakah identitas dan cerita saya selama konseling dijamin rahasia?',
+          answer: 'Ya. Kerahasiaan merupakan prinsip utama dalam layanan konseling. Informasi pribadi maupun isi sesi tidak dibagikan kepada pihak ketiga tanpa persetujuanmu, kecuali dalam situasi darurat yang menyangkut keselamatan jiwa sesuai etika profesi.'
+        },
+        {
+          question: 'Bolehkah saya menggunakan nama samaran saat mendaftar sesi?',
+          answer: 'Boleh. Pada formulir booking, kamu dapat mencantumkan nama panggilan atau nama samaran yang membuatmu merasa lebih tenang. Yang terpenting, pastikan kontak aktif yang kamu isi dapat dihubungi untuk koordinasi jadwal.'
+        },
+        {
+          question: 'Apa perbedaan sesi online dan tatap muka?',
+          answer: 'Sesi online memungkinkanmu berkonsultasi dari ruang paling nyaman bagimu melalui video call atau voice call terenkripsi. Sesi tatap muka cocok bila kamu prefer bertemu langsung dalam suasana ruang konseling yang tenang. Keduanya dirancang agar tetap hangat dan efektif.'
+        },
+        {
+          question: 'Bagaimana jika saya belum yakin topik mana yang paling sesuai?',
+          answer: 'Tidak masalah sama sekali. Kamu bisa memilih layanan yang paling mendekati kondisi saat ini atau menuliskan gambaran singkat pada kolom catatan. Konselor akan membantu memetakan fokus pembicaraan bersama di awal sesi.'
+        },
+        {
+          question: 'Apakah jadwal sesi bisa diubah apabila ada keperluan mendadak?',
+          answer: 'Bisa. Jika ada perubahan agenda, kamu dapat menginformasikannya kepada tim kami sebelum jadwal sesi berlangsung agar dapat dijadwalkan ulang sesuai ketersediaan konselor.'
+        }
+      ];
+
+      // ==========================================
+      // 2. RENDER LAYANAN (SERVICES)
+      // ==========================================
+      const servicesGrid = document.getElementById('services-grid');
+
+      function renderServices() {
+        servicesGrid.innerHTML = SERVICES_DATA.map((service, index) => {
+          const iconSvg = getServiceIcon(index);
+          return `
+            <article class="interactive-card rounded-3xl bg-creamSoft/80 border border-creamSand p-6 sm:p-7 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-4">
+                  <div class="w-11 h-11 rounded-2xl bg-crimson/10 text-crimson flex items-center justify-center">
+                    ${iconSvg}
+                  </div>
+                  <span class="text-xs font-semibold px-3 py-1 rounded-full bg-cream text-muted border border-creamSand">
+                    ${service.duration}
+                  </span>
+                </div>
+                <h3 class="font-editorial text-xl sm:text-2xl font-bold text-crimson mb-2">
+                  ${escapeHtml(service.title)}
+                </h3>
+                <p class="text-sm text-muted leading-relaxed">
+                  ${escapeHtml(service.shortDesc)}
+                </p>
+              </div>
+
+              <div class="pt-5 mt-5 border-t border-creamSand flex items-center justify-between gap-3">
+                <button
+                  type="button"
+                  data-service-id="${service.id}"
+                  class="open-service-modal inline-flex items-center gap-1.5 text-sm font-semibold text-crimson hover:text-crimsonRich transition-colors cursor-pointer"
+                >
+                  <span>Lihat Detail Layanan</span>
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  data-select-service="${escapeHtml(service.title)}"
+                  class="quick-book-service text-xs font-semibold px-3.5 py-2 rounded-full bg-cream hover:bg-crimson hover:text-cream text-ink border border-creamSand transition-colors cursor-pointer"
+                >
+                  Pilih Topik
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function getServiceIcon(idx) {
+        const icons = [
+          `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>`,
+          `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>`,
+          `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>`,
+          `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" /></svg>`
+        ];
+        return icons[idx % icons.length];
+      }
+
+      // ==========================================
+      // 3. RENDER KONSELOR & FILTER INTERAKTIF
+      // ==========================================
+      const counselorsGrid = document.getElementById('counselors-grid');
+      const counselorSelect = document.getElementById('counselor-select');
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      let activeFilter = 'Semua';
+
+      function populateCounselorDropdown() {
+        COUNSELORS_DATA.forEach((c) => {
+          const opt = document.createElement('option');
+          opt.value = c.name;
+          opt.textContent = `${c.name} — ${c.category}`;
+          counselorSelect.appendChild(opt);
+        });
+      }
+
+      function getCounselorWhatsAppUrl(counselor) {
+        const digits = String(counselor.whatsapp || '').replace(/\D/g, '');
+        const internationalNumber = digits.startsWith('0') ? `62${digits.slice(1)}` : digits;
+        const message = `Halo ${counselor.name}, saya ingin bertanya mengenai layanan dan ketersediaan jadwal konseling melalui CurHeart. Terima kasih.`;
+        return `https://wa.me/${internationalNumber}?text=${encodeURIComponent(message)}`;
+      }
+
+      function updateSelectedCounselorWhatsApp() {
+        const panel = document.getElementById('selected-counselor-whatsapp');
+        const panelText = document.getElementById('selected-counselor-whatsapp-text');
+        const panelLink = document.getElementById('selected-counselor-whatsapp-link');
+        const selected = COUNSELORS_DATA.find((c) => c.name === counselorSelect.value);
+
+        if (!panel || !panelText || !panelLink) return;
+        if (!selected) {
+          panel.classList.add('hidden');
+          panelLink.href = '#';
+          return;
+        }
+
+        panelText.textContent = `Kamu memilih ${selected.name}. Kamu bisa menghubungi konselor ini langsung melalui WhatsApp untuk menanyakan jadwal dan informasi konseling.`;
+        panelLink.href = getCounselorWhatsAppUrl(selected);
+        panel.classList.remove('hidden');
+      }
+
+      counselorSelect.addEventListener('change', updateSelectedCounselorWhatsApp);
+
+      function renderCounselors() {
+        const filtered = activeFilter === 'Semua'
+          ? COUNSELORS_DATA
+          : COUNSELORS_DATA.filter((c) => c.category === activeFilter);
+
+        counselorsGrid.innerHTML = filtered.map((c) => `
+          <article class="interactive-card rounded-3xl bg-creamSoft/80 border border-creamSand p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-4">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-12 h-12 rounded-2xl ${c.avatarBg} flex items-center justify-center font-editorial font-bold text-base shrink-0 shadow-xs">
+                    ${c.initials}
+                  </div>
+                  <div>
+                    <h3 class="font-editorial text-lg font-bold text-crimson leading-snug">
+                      ${escapeHtml(c.name)}
+                    </h3>
+                    <p class="text-xs text-muted mt-0.5">${escapeHtml(c.role)} • ${escapeHtml(c.experience)}</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mb-3.5">
+                <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full border ${c.availTone}">
+                  <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+                  ${escapeHtml(c.availability)}
+                </span>
+              </div>
+
+              <p class="text-sm text-muted leading-relaxed mb-4">
+                ${escapeHtml(c.bio)}
+              </p>
+
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                ${c.tags.map((tag) => `
+                  <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-cream text-ink/85 border border-creamSand">
+                    ${escapeHtml(tag)}
+                  </span>
+                `).join('')}
+              </div>
+            </div>
+
+            <button
+              type="button"
+              data-counselor-name="${escapeHtml(c.name)}"
+              data-service-default="${escapeHtml(c.serviceDefault)}"
+              class="select-counselor-btn w-full py-2.5 px-4 rounded-full bg-crimson hover:bg-crimsonRich text-cream text-sm font-semibold transition-colors cursor-pointer"
+            >
+              Pilih Konselor
+            </button>
+          </article>
+        `).join('');
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.getAttribute('data-filter');
+          filterButtons.forEach((b) => {
+            b.classList.remove('bg-crimson', 'text-cream', 'active');
+            b.classList.add('bg-creamSoft', 'hover:bg-creamSand', 'text-ink', 'border', 'border-creamSand');
+          });
+          btn.classList.remove('bg-creamSoft', 'hover:bg-creamSand', 'text-ink', 'border', 'border-creamSand');
+          btn.classList.add('bg-crimson', 'text-cream', 'active');
+          renderCounselors();
+        });
+      });
+
+      // ==========================================
+      // 4. RENDER ARTIKEL EDUKASI & READER MODAL
+      // ==========================================
+      const articlesGrid = document.getElementById('articles-grid');
+
+      function renderArticles() {
+        articlesGrid.innerHTML = ARTICLES_DATA.map((article) => `
+          <article class="interactive-card rounded-3xl bg-creamSoft/80 border border-creamSand p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 text-xs text-muted mb-3">
+                <span class="font-semibold text-crimsonRich uppercase tracking-wider">${escapeHtml(article.category)}</span>
+                <span>${escapeHtml(article.readTime)}</span>
+              </div>
+              <h3 class="font-editorial text-xl font-bold text-crimson leading-snug mb-2.5">
+                ${escapeHtml(article.title)}
+              </h3>
+              <p class="text-sm text-muted leading-relaxed">
+                ${escapeHtml(article.summary)}
+              </p>
+            </div>
+
+            <div class="pt-5 mt-5 border-t border-creamSand">
+              <button
+                type="button"
+                data-article-id="${article.id}"
+                class="open-article-modal inline-flex items-center gap-2 text-sm font-semibold text-crimson hover:text-crimsonRich transition-colors cursor-pointer"
+              >
+                <span>Baca Panduan Lengkap</span>
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3" />
+                </svg>
+              </button>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      // ==========================================
+      // 5. MODAL DETAIL LAYANAN & READER ARTIKEL
+      // ==========================================
+      const infoModal = document.getElementById('info-modal');
+      const modalBadge = document.getElementById('modal-badge');
+      const modalTitle = document.getElementById('modal-title');
+      const modalBody = document.getElementById('modal-body');
+      const modalFooter = document.getElementById('modal-footer');
+      const closeModalBtn = document.getElementById('close-modal-btn');
+      let lastFocusedElement = null;
+
+      function openModal({ badge, title, bodyHtml, footerHtml }) {
+        lastFocusedElement = document.activeElement;
+        modalBadge.textContent = badge;
+        modalTitle.textContent = title;
+        modalBody.innerHTML = bodyHtml;
+        modalFooter.innerHTML = footerHtml;
+        infoModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        closeModalBtn.focus();
+      }
+
+      function closeModal() {
+        infoModal.classList.remove('active');
+        document.body.style.overflow = '';
+        if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+          lastFocusedElement.focus();
+        }
+      }
+
+      closeModalBtn.addEventListener('click', closeModal);
+      infoModal.addEventListener('click', (e) => {
+        if (e.target === infoModal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && infoModal.classList.contains('active')) {
+          closeModal();
+        }
+      });
+
+      // Delegated clicks for Service Detail & Quick Book
+      servicesGrid.addEventListener('click', (e) => {
+        const detailBtn = e.target.closest('.open-service-modal');
+        if (detailBtn) {
+          const service = SERVICES_DATA.find((s) => s.id === detailBtn.getAttribute('data-service-id'));
+          if (service) {
+            openModal({
+              badge: `Detail Layanan • ${service.duration}`,
+              title: service.title,
+              bodyHtml: `
+                <p class="text-ink">${escapeHtml(service.shortDesc)}</p>
+                <div class="p-4 rounded-2xl bg-creamSoft border border-creamSand space-y-1.5 text-sm">
+                  <p><strong class="text-crimson">Pendekatan:</strong> ${escapeHtml(service.approach)}</p>
+                  <p><strong class="text-crimson">Cocok untuk:</strong> ${escapeHtml(service.suitableFor)}</p>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-crimson mb-2">Yang Akan Kita Bahas Bersama:</h4>
+                  <ul class="space-y-2 list-disc list-inside text-sm text-ink/90">
+                    ${service.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join('')}
+                  </ul>
+                </div>
+              `,
+              footerHtml: `
+                <button type="button" onclick="document.getElementById('close-modal-btn').click()" class="px-4 py-2.5 rounded-full border border-creamSand bg-cream text-sm font-semibold text-ink hover:bg-creamSoft cursor-pointer">
+                  Tutup
+                </button>
+                <button type="button" id="modal-book-service-btn" class="px-5 py-2.5 rounded-full bg-crimson hover:bg-crimsonRich text-sm font-semibold text-cream cursor-pointer">
+                  Booking Layanan Ini
+                </button>
+              `
+            });
+
+            const bookServiceBtn = document.getElementById('modal-book-service-btn');
+            if (bookServiceBtn) {
+              bookServiceBtn.addEventListener('click', () => {
+                document.getElementById('service-select').value = service.title;
+                closeModal();
+                scrollToBooking();
+              });
+            }
+          }
+          return;
+        }
+
+        const quickBtn = e.target.closest('.quick-book-service');
+        if (quickBtn) {
+          document.getElementById('service-select').value = quickBtn.getAttribute('data-select-service');
+          scrollToBooking();
+        }
+      });
+
+      // Delegated click for Counselor Selection -> Pre-fills & scrolls to Booking Form
+      counselorsGrid.addEventListener('click', (e) => {
+        const selectBtn = e.target.closest('.select-counselor-btn');
+        if (!selectBtn) return;
+
+        const counselorName = selectBtn.getAttribute('data-counselor-name');
+        const serviceDefault = selectBtn.getAttribute('data-service-default');
+
+        counselorSelect.value = counselorName;
+        updateSelectedCounselorWhatsApp();
+        const serviceSelectEl = document.getElementById('service-select');
+        if (!serviceSelectEl.value && serviceDefault) {
+          serviceSelectEl.value = serviceDefault;
+        }
+
+        scrollToBooking();
+      });
+
+      // Delegated click for Article Reader Modal
+      articlesGrid.addEventListener('click', (e) => {
+        const artBtn = e.target.closest('.open-article-modal');
+        if (!artBtn) return;
+
+        const article = ARTICLES_DATA.find((a) => a.id === artBtn.getAttribute('data-article-id'));
+        if (article) {
+          openModal({
+            badge: `${article.category} • ${article.readTime}`,
+            title: article.title,
+            bodyHtml: `
+              <p class="font-medium text-crimson italic border-l-2 border-crimsonRich pl-3.5">
+                ${escapeHtml(article.summary)}
+              </p>
+              ${article.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
+            `,
+            footerHtml: `
+              <button type="button" onclick="document.getElementById('close-modal-btn').click()" class="px-4 py-2.5 rounded-full border border-creamSand bg-cream text-sm font-semibold text-ink hover:bg-creamSoft cursor-pointer">
+                Selesai Membaca
+              </button>
+              <button type="button" id="modal-talk-counselor-btn" class="px-5 py-2.5 rounded-full bg-crimsonRich hover:bg-crimson text-sm font-semibold text-cream cursor-pointer">
+                Diskusikan dengan Konselor
+              </button>
+            `
+          });
+
+          const talkBtn = document.getElementById('modal-talk-counselor-btn');
+          if (talkBtn) {
+            talkBtn.addEventListener('click', () => {
+              closeModal();
+              scrollToBooking();
+            });
+          }
+        }
+      });
+
+      // ==========================================
+      // 6. INTERACTIVE BOOKING FORM & VALIDATION
+      // ==========================================
+      const bookingForm = document.getElementById('booking-form');
+      const bookingConfirmation = document.getElementById('booking-confirmation');
+      const formAlert = document.getElementById('form-alert');
+      const scheduleDateInput = document.getElementById('schedule-date');
+
+      // Set minimum selectable date to today
+      const todayIso = new Date().toISOString().split('T')[0];
+      scheduleDateInput.min = todayIso;
+      scheduleDateInput.value = todayIso;
+
+      bookingForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        formAlert.classList.add('hidden');
+        formAlert.textContent = '';
+
+        const formData = new FormData(bookingForm);
+        const clientName = (formData.get('clientName') || '').toString().trim();
+        const clientContact = (formData.get('clientContact') || '').toString().trim();
+        const service = (formData.get('service') || '').toString().trim();
+        const counselor = (formData.get('counselor') || '').toString().trim();
+        const scheduleDate = (formData.get('scheduleDate') || '').toString().trim();
+        const scheduleTime = (formData.get('scheduleTime') || '').toString().trim();
+        const sessionMode = (formData.get('sessionMode') || '').toString().trim();
+        const notes = (formData.get('notes') || '').toString().trim();
+
+        const errors = [];
+        if (clientName.length < 2) {
+          errors.push('Mohon isi nama panggilan atau nama lengkap (minimal 2 karakter).');
+        }
+        if (clientContact.length < 5) {
+          errors.push('Mohon isi alamat email atau nomor WhatsApp yang aktif.');
+        }
+        if (!service) {
+          errors.push('Silakan pilih topik atau jenis layanan konseling.');
+        }
+        if (!counselor) {
+          errors.push('Silakan pilih konselor yang ingin mendampingimu.');
+        }
+        if (!scheduleDate) {
+          errors.push('Silakan tentukan tanggal sesi yang diinginkan.');
+        }
+        if (!scheduleTime) {
+          errors.push('Silakan pilih rentang waktu sesi.');
+        }
+
+        if (errors.length > 0) {
+          formAlert.innerHTML = `
+            <p class="font-semibold mb-1">Mohon lengkapi data berikut sebelum melanjutkan:</p>
+            <ul class="list-disc list-inside space-y-0.5">${errors.map((err) => `<li>${escapeHtml(err)}</li>`).join('')}</ul>
+          `;
+          formAlert.classList.remove('hidden');
+          formAlert.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          return;
+        }
+
+        // Generate clean reference code
+        const refCode = 'CH-' + Math.random().toString(36).substring(2, 7).toUpperCase();
+        document.getElementById('conf-code').textContent = refCode;
+
+        const formattedDate = formatIndonesianDate(scheduleDate);
+
+        document.getElementById('conf-details').innerHTML = `
+          <div>
+            <dt class="text-xs text-muted">Nama / Panggilan</dt>
+            <dd class="font-semibold text-ink mt-0.5">${escapeHtml(clientName)}</dd>
+          </div>
+          <div>
+            <dt class="text-xs text-muted">Kontak</dt>
+            <dd class="font-semibold text-ink mt-0.5">${escapeHtml(clientContact)}</dd>
+          </div>
+          <div>
+            <dt class="text-xs text-muted">Layanan / Topik</dt>
+            <dd class="font-semibold text-crimson mt-0.5">${escapeHtml(service)}</dd>
+          </div>
+          <div>
+            <dt class="text-xs text-muted">Konselor Pilihan</dt>
+            <dd class="font-semibold text-crimson mt-0.5">${escapeHtml(counselor)}</dd>
+          </div>
+          <div>
+            <dt class="text-xs text-muted">Jadwal &amp; Waktu</dt>
+            <dd class="font-semibold text-ink mt-0.5">${escapeHtml(formattedDate)} • ${escapeHtml(scheduleTime)}</dd>
+          </div>
+          <div>
+            <dt class="text-xs text-muted">Mode Sesi</dt>
+            <dd class="font-semibold text-crimsonRich mt-0.5">${escapeHtml(sessionMode)}</dd>
+          </div>
+          ${notes ? `
+            <div class="sm:col-span-2 pt-2 border-t border-creamSand">
+              <dt class="text-xs text-muted">Catatan Singkat</dt>
+              <dd class="text-ink/90 mt-0.5">${escapeHtml(notes)}</dd>
+            </div>
+          ` : ''}
+        `;
+
+        bookingForm.classList.add('hidden');
+        bookingConfirmation.classList.remove('hidden');
+        bookingConfirmation.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      document.getElementById('edit-booking-btn').addEventListener('click', () => {
+        bookingConfirmation.classList.add('hidden');
+        bookingForm.classList.remove('hidden');
+      });
+
+      document.getElementById('new-booking-btn').addEventListener('click', () => {
+        bookingForm.reset();
+        scheduleDateInput.min = todayIso;
+        scheduleDateInput.value = todayIso;
+        formAlert.classList.add('hidden');
+        bookingConfirmation.classList.add('hidden');
+        bookingForm.classList.remove('hidden');
+      });
+
+      // ==========================================
+      // 7. RENDER FAQ ACCORDION
+      // ==========================================
+      const faqList = document.getElementById('faq-list');
+
+      function renderFaq() {
+        faqList.innerHTML = FAQ_DATA.map((item, idx) => `
+          <div class="accordion-item rounded-2xl bg-cream border border-creamSand overflow-hidden">
+            <button
+              type="button"
+              aria-expanded="false"
+              aria-controls="faq-panel-${idx}"
+              class="accordion-trigger w-full px-5 sm:px-6 py-4.5 text-left flex items-center justify-between gap-4 hover:bg-creamSoft/60 transition-colors cursor-pointer"
+            >
+              <span class="font-semibold text-sm sm:text-base text-crimson">${escapeHtml(item.question)}</span>
+              <span class="accordion-icon w-7 h-7 rounded-full bg-creamSoft text-crimson border border-creamSand flex items-center justify-center shrink-0 text-lg font-medium">+</span>
+            </button>
+            <div id="faq-panel-${idx}" class="accordion-content">
+              <div class="accordion-inner">
+                <p class="px-5 sm:px-6 pb-5 pt-1 text-sm text-muted leading-relaxed border-t border-creamSand">
+                  ${escapeHtml(item.answer)}
+                </p>
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+        faqList.querySelectorAll('.accordion-trigger').forEach((trigger) => {
+          trigger.addEventListener('click', () => {
+            const parentItem = trigger.closest('.accordion-item');
+            const isOpen = parentItem.classList.contains('open');
+
+            faqList.querySelectorAll('.accordion-item.open').forEach((openItem) => {
+              if (openItem !== parentItem) {
+                openItem.classList.remove('open');
+                const btn = openItem.querySelector('.accordion-trigger');
+                if (btn) btn.setAttribute('aria-expanded', 'false');
+              }
+            });
+
+            parentItem.classList.toggle('open', !isOpen);
+            trigger.setAttribute('aria-expanded', String(!isOpen));
+          });
+        });
+      }
+
+
+      // ==========================================
+      // LOGIN TERPISAH & DASHBOARD DEMO PER PERAN
+      // ==========================================
+      const loginModals = {
+        client: document.getElementById('client-login-modal'),
+        counselor: document.getElementById('counselor-login-modal')
+      };
+      const rolePickerModal = document.getElementById('role-picker-modal');
+      function openRolePicker() {
+        closeLoginModals();
+        rolePickerModal.classList.add('active');
+      }
+      function closeRolePicker() {
+        rolePickerModal.classList.remove('active');
+      }
+      document.querySelectorAll('[data-open-role-picker]').forEach((button) => button.addEventListener('click', openRolePicker));
+      document.querySelectorAll('[data-close-role-picker]').forEach((button) => button.addEventListener('click', closeRolePicker));
+      rolePickerModal.addEventListener('click', (event) => { if (event.target === rolePickerModal) closeRolePicker(); });
+      const publicHeader = document.getElementById('top-nav');
+      const publicMain = document.getElementById('public-main');
+      const publicFooter = document.getElementById('public-footer');
+      const memberDashboard = document.getElementById('member-dashboard');
+      const clientDashboard = document.getElementById('client-dashboard');
+      const counselorDashboard = document.getElementById('counselor-dashboard');
+      let activeDemoAccount = null;
+
+      function closeLoginModals() {
+        Object.values(loginModals).forEach((modal) => modal.classList.remove('active'));
+      }
+
+      function openLogin(role) {
+        if (!loginModals[role]) return;
+        closeRolePicker();
+        closeLoginModals();
+        const modal = loginModals[role];
+        const feedback = modal.querySelector('[data-login-feedback]');
+        if (feedback) {
+          feedback.textContent = '';
+          feedback.classList.add('hidden');
+        }
+        modal.classList.add('active');
+        const firstInput = modal.querySelector('input[type="email"]');
+        if (firstInput) window.setTimeout(() => firstInput.focus(), 80);
+      }
+
+      function closeDashboardToPublic() {
+        memberDashboard.classList.add('hidden');
+        publicHeader.classList.remove('hidden');
+        publicMain.classList.remove('hidden');
+        publicFooter.classList.remove('hidden');
+        activeDemoAccount = null;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function displayNameFromEmail(email) {
+        const rawName = String(email || '').split('@')[0].replace(/[._-]+/g, ' ').trim();
+        if (!rawName) return 'Teman';
+        return rawName.replace(/\b\w/g, (letter) => letter.toUpperCase());
+      }
+
+      function enterDemoDashboard(role, email) {
+        activeDemoAccount = { role, email };
+        closeLoginModals();
+        publicHeader.classList.add('hidden');
+        publicMain.classList.add('hidden');
+        publicFooter.classList.add('hidden');
+        memberDashboard.classList.remove('hidden');
+        clientDashboard.classList.toggle('hidden', role !== 'client');
+        counselorDashboard.classList.toggle('hidden', role !== 'counselor');
+        document.querySelectorAll('[data-sidebar-role]').forEach((panel) => {
+          panel.classList.toggle('hidden', panel.getAttribute('data-sidebar-role') !== role);
+        });
+
+        document.getElementById('dashboard-user-name').textContent = displayNameFromEmail(email);
+        document.getElementById('dashboard-email').textContent = email;
+        document.getElementById('dashboard-role-label').textContent = role === 'client' ? 'Portal Klien' : 'Portal Konselor';
+        document.getElementById('dashboard-intro').textContent = role === 'client'
+          ? 'Ini ruang pribadimu untuk melihat jadwal dan memulai perjalanan konseling.'
+          : 'Selamat datang di ruang kerja konselor CurHeart. Berikut ringkasan portal demo.';
+        const dashboardMain = memberDashboard.querySelector('main');
+        if (dashboardMain) dashboardMain.scrollTop = 0;
+        window.scrollTo({ top: 0, behavior: 'auto' });
+
+        // Clear the email field after the demo transition.
+        const submittedForm = document.querySelector(`[data-login-form="${role}"]`);
+        if (submittedForm) submittedForm.reset();
+      }
+
+      document.querySelectorAll('[data-open-login]').forEach((button) => {
+        button.addEventListener('click', () => openLogin(button.getAttribute('data-open-login')));
+      });
+
+      document.querySelectorAll('[data-close-login]').forEach((button) => {
+        button.addEventListener('click', closeLoginModals);
+      });
+
+      document.querySelectorAll('[data-switch-login]').forEach((button) => {
+        button.addEventListener('click', () => openLogin(button.getAttribute('data-switch-login')));
+      });
+
+      Object.entries(loginModals).forEach(([role, modal]) => {
+        modal.addEventListener('click', (event) => {
+          if (event.target === modal) closeLoginModals();
+        });
+        const form = modal.querySelector(`[data-login-form="${role}"]`);
+        const emailInput = form.querySelector('input[type="email"]');
+        const feedback = form.querySelector('[data-login-feedback]');
+        // Demo mode accepts a valid email only; there is no password/backend authentication yet.
+        form.noValidate = true;
+        form.addEventListener('submit', (event) => {
+          event.preventDefault();
+          const email = emailInput.value.trim();
+          if (!email || !emailInput.checkValidity()) {
+            if (feedback) {
+              feedback.textContent = 'Masukkan alamat email yang valid, misalnya nama@email.com.';
+              feedback.classList.remove('hidden');
+            }
+            emailInput.focus();
+            return;
+          }
+          if (feedback) {
+            feedback.textContent = '';
+            feedback.classList.add('hidden');
+          }
+          // This only opens a local dashboard preview. The email is not authenticated or stored.
+          enterDemoDashboard(role, email);
+        });
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') { closeLoginModals(); closeRolePicker(); }
+      });
+
+      document.querySelectorAll('[data-logout]').forEach((button) => {
+        button.addEventListener('click', closeDashboardToPublic);
+      });
+
+      document.querySelectorAll('[data-back-to-site]').forEach((button) => {
+        button.addEventListener('click', closeDashboardToPublic);
+      });
+
+      document.querySelectorAll('[data-dashboard-home]').forEach((link) => {
+        link.addEventListener('click', (event) => {
+          event.preventDefault();
+          const home = document.getElementById('dashboard-home');
+          if (home) home.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      document.querySelectorAll('[data-dashboard-counselors]').forEach((button) => {
+        button.addEventListener('click', () => {
+          memberDashboard.classList.add('hidden');
+          publicHeader.classList.remove('hidden');
+          publicMain.classList.remove('hidden');
+          publicFooter.classList.remove('hidden');
+          const counselorSection = document.getElementById('konselor');
+          if (counselorSection) counselorSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      document.querySelectorAll('[data-dashboard-booking]').forEach((button) => {
+        button.addEventListener('click', () => {
+          memberDashboard.classList.add('hidden');
+          publicHeader.classList.remove('hidden');
+          publicMain.classList.remove('hidden');
+          publicFooter.classList.remove('hidden');
+          const bookingSection = document.getElementById('booking');
+          if (bookingSection) bookingSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      // ==========================================
+      // 8. MOBILE DRAWER, SCROLL & UTILITY HELPERS
+      // ==========================================
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      const hamburgerIcon = document.getElementById('hamburger-icon');
+      const closeMenuIcon = document.getElementById('close-menu-icon');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+        mobileMenuBtn.setAttribute('aria-expanded', String(!isExpanded));
+        mobileDrawer.classList.toggle('hidden', isExpanded);
+        hamburgerIcon.classList.toggle('hidden', !isExpanded);
+        closeMenuIcon.classList.toggle('hidden', isExpanded);
+      });
+
+      mobileDrawer.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          mobileDrawer.classList.add('hidden');
+          hamburgerIcon.classList.remove('hidden');
+          closeMenuIcon.classList.add('hidden');
+        });
+      });
+
+      function scrollToBooking() {
+        const bookingSection = document.getElementById('booking');
+        if (bookingSection) {
+          bookingSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      function formatIndonesianDate(isoDateStr) {
+        const parts = isoDateStr.split('-');
+        if (parts.length !== 3) return isoDateStr;
+        const dateObj = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        if (Number.isNaN(dateObj.getTime())) return isoDateStr;
+        return new Intl.DateTimeFormat('id-ID', {
+          weekday: 'long',
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        }).format(dateObj);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      // Set dynamic footer year
+      const yearEl = document.getElementById('footer-year');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      // Initial render
+      renderServices();
+      populateCounselorDropdown();
+      renderCounselors();
+      renderArticles();
+      renderFaq();
+    })();
+  </script>
+</body>
+</html>
+
+
+
+
